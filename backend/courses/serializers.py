@@ -61,7 +61,7 @@ class CourseSerializer(serializers.ModelSerializer):
 class CourseDetailSerializer(CourseSerializer):
     """Single course view — includes all chapters for the instructor."""
 
-    chapters = ChapterSerializer(many=True, read_only=True, source='chapters')
+    chapters = ChapterSerializer(many=True, read_only=True)
 
     class Meta(CourseSerializer.Meta):
         fields = CourseSerializer.Meta.fields + ['chapters']

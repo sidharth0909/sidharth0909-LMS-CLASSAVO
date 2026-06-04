@@ -88,8 +88,16 @@ def course_detail(request, course_id):
 
         if is_enrolled(request.user, course):
             data = CourseSerializer(course).data
-            public_chapters = course.chapters.filter(is_public=True)
-            data['chapters'] = ChapterPublicSerializer(public_chapters, many=True).data
+            chapters = []
+            for chapter in course.chapters.all():
+                chapters.append({
+                    'id': chapter.id,
+                    'title': chapter.title,
+                    'order': chapter.order,
+                    'is_public': chapter.is_public,
+                    'content': chapter.content if chapter.is_public else {},
+                })
+            data['chapters'] = chapters
             return Response(data, status=status.HTTP_200_OK)
 
         serializer = CourseSerializer(course)
@@ -172,8 +180,9 @@ def chapter_detail(request, course_id, chapter_id):
             return Response(serializer.data, status=status.HTTP_200_OK)
 
         if is_enrolled(request.user, course) and chapter.is_public:
-            serializer = ChapterPublicSerializer(chapter)
-            return Response(serializer.data, status=status.HTTP_200_OK)
+            data = ChapterPublicSerializer(chapter).data
+            data['is_public'] = chapter.is_public
+            return Response(data, status=status.HTTP_200_OK)
 
         return Response(
             {'error': 'You do not have permission to view this chapter.'},
