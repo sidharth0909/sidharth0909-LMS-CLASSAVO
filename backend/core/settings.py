@@ -42,7 +42,8 @@ INSTALLED_APPS = [
     'corsheaders',              # CORS for Next.js
 
     # Our apps
-    'users',       
+    'users',
+    'courses',
 ]
 
 MIDDLEWARE = [
